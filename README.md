@@ -102,9 +102,26 @@ host system 1 (Webserver)
 
 ## Risk Analysis
 
+the following fundamental dangers are considered to be the most relevant
+
+- G 0.14 Espionage for information
+- G 0.15 Eavesdropping
+- G 0.19 Disclosure of sensitive information
+- G 0.21 Manipulation of Hard- or Software
+- G 0.22 Manipulation of Information
+- G 0.23 Unauthorized access to IT systems
+- G 0.28 Software vulnerabilities or errors
+- G 0.30 Unauthorized use or administration of devices and systems
+- G 0.31 Incorrect use or administration of devices and systems
+- G 0.36 Identity theft
+- G 0.38 Misuse of personal data
+- G 0.39 Malicious software
+- G 0.46 Loss of integrity of information requiring protection
 
 
 ## Protective measures
+
+
 
 
 ## ToDos/Ideas:
