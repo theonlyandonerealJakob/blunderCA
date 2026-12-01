@@ -104,20 +104,53 @@ host system 1 (Webserver)
 
 the following fundamental dangers are considered to be the most relevant
 
-- G 0.14 Espionage for information
-- G 0.15 Eavesdropping
-- G 0.19 Disclosure of sensitive information
-- G 0.21 Manipulation of Hard- or Software
-- G 0.22 Manipulation of Information
-- G 0.23 Unauthorized access to IT systems
-- G 0.28 Software vulnerabilities or errors
-- G 0.30 Unauthorized use or administration of devices and systems
-- G 0.31 Incorrect use or administration of devices and systems
-- G 0.36 Identity theft
-- G 0.38 Misuse of personal data
-- G 0.39 Malicious software
-- G 0.46 Loss of integrity of information requiring protection
+Probability = Possibility of occurence
+Impact = amount of effects
 
+each are measured from 1 (low), normal (2), high (3), very high (4) based on this overview:
+<img width="572" height="345" alt="Screenshot 2026-12-01 115239" src="https://github.com/user-attachments/assets/761f95c3-d8b6-4fd8-bc4c-680683d37cdd" />
+
+--> no very high (4) since this is still a private project with no major impacts
+
+- G 0.14 Espionage for information
+	- Probability: 1
+ 	- Impact: 3 (private key)
+- G 0.15 Eavesdropping
+	- Probability: 1
+ 	- Impact: 2 (since TLS is used except HTTP-01 challenge)
+- G 0.19 Disclosure of sensitive information
+	- Probability: 2
+ 	- Impact: 3 (private key, but private project)
+- G 0.21 Manipulation of Hard- or Software
+	- Probability: 3
+ 	- Impact: 3
+- G 0.22 Manipulation of Information
+	- Probability: 2
+ 	- Impact: 3
+- G 0.23 Unauthorized access to IT systems
+	- Probability: 3 (classroom)
+ 	- Impact: 3
+- G 0.28 Software vulnerabilities or errors
+	- Probability: 3 (as PHP2shell, Java4shell, Android Kernel Vuln., ... have shown the probability and frequency are (at least) high)
+ 	- Impact: 3
+- G 0.30 Unauthorized use or administration of devices and systems
+	- Probability: 2
+ 	- Impact: 3
+- G 0.31 Incorrect use or administration of devices and systems
+	- Probability: 3 (it is me)
+ 	- Impact: 2 (private project)
+- G 0.36 Identity theft
+	- Probability: 2 (root cert has to be distributed first)
+ 	- Impact: 3 (CA spoofing)
+- G 0.38 Misuse of personal data
+	- Probability: 1
+ 	- Impact: 1 (just information as common name (hostname) and email address in csr)
+- G 0.39 Malicious software
+	- Probability: 2 (I will use frameworks from the internet such as step-ca, certbot, ...)
+ 	- Impact: 3
+- G 0.46 Loss of integrity of information requiring protection
+	- Probability: 2
+ 	- Impact: 3 (e.g. private key)
 
 ## Protective measures
 
