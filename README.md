@@ -156,6 +156,56 @@ each are measured from 1 (low), normal (2), high (3), very high (4) based on thi
 
 To protect against the evaluated risks the following measures will be evaluated. As this is a time limited school project I will only focus on the system component (SYS 1.1 general Webserver). This means, that the following risks are not mitigated as in the system component SYS1.1 there are no measures mentioned for them (and are therefore mentioned in the ToDo to implement later)
 
+| Threat | BSI Requirement | Measure | Implemented |
+|---|---|---|---|
+| G 0.14 Espionage for information | SYS.1.1.A1 | Access protection and use | [ ] |
+| G 0.14 Espionage for information | SYS.1.1.A2 | Authentication on servers | [ ] |
+| G 0.14 Espionage for information | SYS.1.1.A6 | Deactivation of unnecessary services | [ ] |
+| G 0.14 Espionage for information | SYS.1.1.A19 | Local packet filtering | [ ] |
+| G 0.14 Espionage for information | SYS.1.1.A33 | Active management of root certificates | [ ] |
+| G 0.14 Espionage for information | SYS.1.1.A34 | Disk encryption | [ ] |
+| G 0.14 Espionage for information | SYS.1.1.A35 | Creation and maintenance of an operations manual | [ ] |
+| G 0.14 Espionage for information | SYS.1.1.A39 | Central management of server security policies | N/A |
+| G 0.15 Eavesdropping | – | No directly assigned measure in the provided SYS.1.1 mapping | – |
+| G 0.19 Disclosure of sensitive information | SYS.1.1.A2 | Authentication on servers | [ ] |
+| G 0.19 Disclosure of sensitive information | SYS.1.1.A6 | Deactivation of unnecessary services | [ ] |
+| G 0.19 Disclosure of sensitive information | SYS.1.1.A11 | Definition of a security policy for servers | [ ] |
+| G 0.19 Disclosure of sensitive information | SYS.1.1.A12 | Planning the use of servers | [ ] |
+| G 0.19 Disclosure of sensitive information | SYS.1.1.A13 | Procurement of servers | N/A |
+| G 0.19 Disclosure of sensitive information | SYS.1.1.A16 | Secure installation and basic configuration of servers | [ ] |
+| G 0.19 Disclosure of sensitive information | SYS.1.1.A19 | Local packet filtering | [ ] |
+| G 0.19 Disclosure of sensitive information | SYS.1.1.A21 | Server operation documentation | [ ] |
+| G 0.19 Disclosure of sensitive information | SYS.1.1.A22 | Integration into contingency planning | [ ] |
+| G 0.19 Disclosure of sensitive information | SYS.1.1.A23 | System and server monitoring | [ ] |
+| G 0.19 Disclosure of sensitive information | SYS.1.1.A24 | Security checks for servers | [ ] |
+| G 0.19 Disclosure of sensitive information | SYS.1.1.A33 | Active management of root certificates | [ ] |
+| G 0.19 Disclosure of sensitive information | SYS.1.1.A34 | Disk encryption | [ ] |
+| G 0.19 Disclosure of sensitive information | SYS.1.1.A35 | Creation and maintenance of an operations manual | [ ] |
+| G 0.19 Disclosure of sensitive information | SYS.1.1.A39 | Central management of server security policies | N/A |
+| G 0.21 Manipulation of Hardware or Software | SYS.1.1.A1 | Access protection and use | [ ] |
+| G 0.21 Manipulation of Hardware or Software | SYS.1.1.A5 | Protection of interfaces | [ ] |
+| G 0.21 Manipulation of Hardware or Software | SYS.1.1.A6 | Deactivation of unnecessary services | [ ] |
+| G 0.21 Manipulation of Hardware or Software | SYS.1.1.A27 | Host-based intrusion detection | [ ] |
+| G 0.21 Manipulation of Hardware or Software | SYS.1.1.A34 | Disk encryption | [ ] |
+| G 0.21 Manipulation of Hardware or Software | SYS.1.1.A35 | Creation and maintenance of an operations manual | [ ] |
+| G 0.21 Manipulation of Hardware or Software | SYS.1.1.A36 | Securing the boot process | [ ] |
+| G 0.21 Manipulation of Hardware or Software | SYS.1.1.A38 | Host hardening using a read-only file system | [ ] |
+| G 0.22 Manipulation of Information | SYS.1.1.A27 | Host-based intrusion detection | [ ] |
+| G 0.22 Manipulation of Information | SYS.1.1.A35 | Creation and maintenance of an operations manual | [ ] |
+| G 0.22 Manipulation of Information | SYS.1.1.A37 | Isolation of security-critical applications and OS components | [ ] |
+| G 0.23 Unauthorized access to IT systems | SYS.1.1.A2 | Authentication on servers | [ ] |
+| G 0.23 Unauthorized access to IT systems | SYS.1.1.A5 | Protection of interfaces | [ ] |
+| G 0.23 Unauthorized access to IT systems | SYS.1.1.A6 | Deactivation of unnecessary services | [ ] |
+| G 0.23 Unauthorized access to IT systems | SYS.1.1.A19 | Local packet filtering | [ ] |
+| G 0.23 Unauthorized access to IT systems | SYS.1.1.A21 | Server operation documentation | [ ] |
+| G 0.23 Unauthorized access to IT systems | SYS.1.1.A27 | Host-based intrusion detection | [ ] |
+| G 0.23 Unauthorized access to IT systems | SYS.1.1.A31 | Use of execution control | [ ] |
+| G 0.23 Unauthorized access to IT systems | SYS.1.1.A33 | Active management of root certificates | [ ] |
+| G 0.23 Unauthorized access to IT systems |
+
+
+respectively this inverted overview will be used as a basis for the measure imoplementations
+
 | BSI Requirement | Measure | Related Evaluated Threat(s) | Applicable to Test System | Implemented |
 |---|---|---|---|---|
 | SYS.1.1.A1 | Access protection and use | G 0.14, G 0.21 | Yes | [ ] |
@@ -183,6 +233,7 @@ To protect against the evaluated risks the following measures will be evaluated.
 | SYS.1.1.A37 | Isolation of security-critical applications and OS components | G 0.22, G 0.31, G 0.39, G 0.46 | Yes | [ ] |
 | SYS.1.1.A38 | Host hardening using a read-only file system | G 0.21, G 0.28, G 0.39, G 0.46 | To be evaluated | [ ] |
 | SYS.1.1.A39 | Central management of server security policies | G 0.14, G 0.19, G 0.23, G 0.30, G 0.31 | No / Not applicable | N/A |
+
 
 
 ## ToDos/Ideas:
