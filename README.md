@@ -115,106 +115,78 @@ each are measured from 1 (low), normal (2), high (3), very high (4) based on thi
 - G 0.14 Espionage for information
 	- Probability: 1
  	- Impact: 3 (private key)
-  - Measures: restrict file permissions to the CA user/process,  encrypt secrets.yml (with sensitive Ansible variables), use restrictive file and folder privileges (like 600)  
 - G 0.15 Eavesdropping
 	- Probability: 2 (class)
  	- Impact: 2 (since TLS is used except HTTP-01 challenge)
-  - Measures: only allow necessary ports (443/80 maybe 22 from pre-determined devices),  
 - G 0.19 Disclosure of sensitive information
 	- Probability: 2
  	- Impact: 3 (private key, but private project)
-  - Measures: restrictive file permissions, use and encrypt secrets.yml
 - G 0.21 Manipulation of Hard- or Software
 	- Probability: 3
  	- Impact: 3
-  - Measures: Restrict physical access to the CA host (in classroom), avoid privileged Docker containers and Ansible tasks, pin container images to defined versions instead of using latest
 - G 0.22 Manipulation of Information
 	- Probability: 2
  	- Impact: 3
-  - Measures: Restrict write permissions, version configuration files (git), use hashes/ checksums for integrity checks
 - G 0.23 Unauthorized access to IT systems
 	- Probability: 3 (classroom)
  	- Impact: 3
-  - Measures: strong passwords and SSH key authentication, 
 - G 0.28 Software vulnerabilities or errors, use local firewall, restrict remote access to pre-determined systems, restrict physical access in the classroom, remove unnecessary user accounts
 	- Probability: 3 (as PHP2shell, Java4shell, Android Kernel Vuln., ... have shown the probability and frequency are (at least) high)
  	- Impact: 3
-  - Measures: Regularly install security updates, use maintained software versions, use trusted software, install only required packages, back up the CA before major updates
 - G 0.30 Unauthorized use or administration of devices and systems
 	- Probability: 2
  	- Impact: 3
-  - Measures: Restrict sudo privileges, use dedicated accounts if applicable
 - G 0.31 Incorrect use or administration of devices and systems
 	- Probability: 3 (it is me)
  	- Impact: 2 (private project)
-  - Measures: Automate deployment and configuration with Ansible instead of relying on manual changes, version files (git), document and test the recovery procedure
 - G 0.36 Identity theft
 	- Probability: 2 (root cert has to be distributed first)
  	- Impact: 3 (CA spoofing)
-  - Measures: Protect the Root CA private key and CA credentials, ensure rootCA.crt fingerprint check (e.g. sha-256) is possible, replace the CA if its private key is compromised
 - G 0.38 Misuse of personal data
 	- Probability: 1
  	- Impact: 1 (just information as common name (hostname) and email address in csr)
-  - Measures: collect only the data required for certificate testing
 - G 0.39 Malicious software
 	- Probability: 2 (I will use frameworks from the internet such as step-ca, certbot, ...)
  	- Impact: 3
-  - Measures: obtain needed frameworks only from trusted sources, regular updates, run containers if applicable without privileges
 - G 0.46 Loss of integrity of information requiring protection
 	- Probability: 2
  	- Impact: 3 (e.g. private key)
-  - Measures: Restrict modification permissions for the private key and CA configuration, version config (git), make the solution idempotent if applicable (defined versions instead of using latest for container images), document and verify the Root CA certificate fingerprint, test restoration of the CA environment
 
 ## Protective measures
 
-| Nr. | Threat | Corresponding Measure | Implemented |
-|---|---|---|---|
-| 1.1 | G 0.14 Espionage for information | Restrict access to sensitive CA files to the required CA user/process. | [ ] |
-| 1.2 | G 0.14 Espionage for information | Encrypt `secrets.yml` containing sensitive Ansible variables, e.g. using Ansible Vault. | [ ] |
-| 1.3 | G 0.14 Espionage for information | Apply restrictive file and directory permissions to sensitive CA data, e.g. `600` for private key files where applicable. | [ ] |
-| 2.1 | G 0.15 Eavesdropping | Allow only necessary network ports, e.g. 443 for HTTPS and 80 where required for the HTTP-01 challenge. | [ ] |
-| 2.2 | G 0.15 Eavesdropping | Restrict SSH (port 22) access to predefined devices or systems. | [ ] |
-| 3.1 | G 0.19 Disclosure of sensitive information | Apply restrictive file permissions to sensitive files such as private keys and credentials. | [ ] |
-| 3.2 | G 0.19 Disclosure of sensitive information | Store sensitive Ansible variables in `secrets.yml` and encrypt the file, e.g. using Ansible Vault. | [ ] |
-| 4.1 | G 0.21 Manipulation of Hardware or Software | Restrict physical access to the CA host where possible in the classroom environment. | [ ] |
-| 4.2 | G 0.21 Manipulation of Hardware or Software | Avoid privileged Docker containers unless technically required. | [ ] |
-| 4.3 | G 0.21 Manipulation of Hardware or Software | Avoid privileged Ansible tasks unless technically required. | [ ] |
-| 4.4 | G 0.21 Manipulation of Hardware or Software | Pin container images to defined versions instead of using `latest`. | [ ] |
-| 5.1 | G 0.22 Manipulation of Information | Restrict write permissions for sensitive CA files and configuration. | [ ] |
-| 5.2 | G 0.22 Manipulation of Information | Version configuration files using Git. | [ ] |
-| 5.3 | G 0.22 Manipulation of Information | Use cryptographic hashes/checksums for integrity verification of relevant files. | [ ] |
-| 6.1 | G 0.23 Unauthorized access to IT systems | Use strong passwords for system and administrative accounts. | [ ] |
-| 6.2 | G 0.23 Unauthorized access to IT systems | Use SSH key authentication for remote administration. | [ ] |
-| 6.3 | G 0.23 Unauthorized access to IT systems | Use a local host firewall to restrict network access. | [ ] |
-| 6.4 | G 0.23 Unauthorized access to IT systems | Restrict remote access to predefined systems or devices. | [ ] |
-| 6.5 | G 0.23 Unauthorized access to IT systems | Restrict physical access to the CA host where possible in the classroom environment. | [ ] |
-| 6.6 | G 0.23 Unauthorized access to IT systems | Remove or disable unnecessary user accounts. | [ ] |
-| 7.1 | G 0.28 Software vulnerabilities or errors | Regularly install security updates for the operating system and relevant software. | [ ] |
-| 7.2 | G 0.28 Software vulnerabilities or errors | Use maintained and supported software versions. | [ ] |
-| 7.3 | G 0.28 Software vulnerabilities or errors | Obtain software and dependencies only from trusted sources. | [ ] |
-| 7.4 | G 0.28 Software vulnerabilities or errors | Install only packages and software required for the test environment. | [ ] |
-| 7.5 | G 0.28 Software vulnerabilities or errors | Back up the CA before performing major software or system updates. | [ ] |
-| 8.1 | G 0.30 Unauthorized use or administration of devices and systems | Restrict `sudo` privileges to required users and operations. | [ ] |
-| 8.2 | G 0.30 Unauthorized use or administration of devices and systems | Use dedicated service or administrative accounts where applicable. | [ ] |
-| 9.1 | G 0.31 Incorrect use or administration of devices and systems | Automate deployment and configuration with Ansible instead of relying on manual changes where possible. | [ ] |
-| 9.2 | G 0.31 Incorrect use or administration of devices and systems | Version Ansible playbooks and configuration files using Git. | [ ] |
-| 9.3 | G 0.31 Incorrect use or administration of devices and systems | Document the recovery procedure for the CA environment. | [ ] |
-| 9.4 | G 0.31 Incorrect use or administration of devices and systems | Test the documented recovery procedure. | [ ] |
-| 10.1 | G 0.36 Identity theft | Protect the Root CA private key and administrative CA credentials against unauthorized access. | [ ] |
-| 10.2 | G 0.36 Identity theft | Provide a SHA-256 fingerprint of `rootCA.crt` so that its authenticity can be verified before establishing trust. | [ ] |
-| 10.3 | G 0.36 Identity theft | Replace the Root CA and affected certificates if the Root CA private key is compromised. | [ ] |
-| 11.1 | G 0.38 Misuse of personal data | Collect and process only the data required for certificate testing. | [ ] |
-| 12.1 | G 0.39 Malicious software | Obtain required frameworks and software, such as step-ca and Certbot, only from trusted sources. | [ ] |
-| 12.2 | G 0.39 Malicious software | Regularly install security updates for the host system, containers and relevant software. | [ ] |
-| 12.3 | G 0.39 Malicious software | Run containers without privileged access unless technically required. | [ ] |
-| 13.1 | G 0.46 Loss of integrity of information requiring protection | Restrict modification permissions for the Root CA private key and CA configuration. | [ ] |
-| 13.2 | G 0.46 Loss of integrity of information requiring protection | Version CA configuration files using Git. | [ ] |
-| 13.3 | G 0.46 Loss of integrity of information requiring protection | Make automated deployments reproducible and idempotent where applicable, including the use of defined container image versions instead of `latest`. | [ ] |
-| 13.4 | G 0.46 Loss of integrity of information requiring protection | Document the expected SHA-256 fingerprint of the Root CA certificate and verify it where required. | [ ] |
-| 13.5 | G 0.46 Loss of integrity of information requiring protection | Test restoration of the CA environment and its required data. | [ ] |
+To protect against the evaluated risks the following measures will be evaluated. As this is a time limited school project I will only focus on the system component (SYS 1.1 general Webserver). This means, that the following risks are not mitigated as in the system component SYS1.1 there are no measures mentioned for them (and are therefore mentioned in the ToDo to implement later)
+
+| BSI Requirement | Measure | Related Evaluated Threat(s) | Applicable to Test System | Implemented |
+|---|---|---|---|---|
+| SYS.1.1.A1 | Access protection and use | G 0.14, G 0.21 | Yes | [ ] |
+| SYS.1.1.A2 | Authentication on servers | G 0.14, G 0.19, G 0.23, G 0.31 | Yes | [ ] |
+| SYS.1.1.A5 | Protection of interfaces | G 0.21, G 0.23 | Yes | [ ] |
+| SYS.1.1.A6 | Deactivation of unnecessary services | G 0.14, G 0.19, G 0.21, G 0.23 | Yes | [ ] |
+| SYS.1.1.A9 | Use of antivirus software on servers | G 0.39 | To be evaluated | [ ] |
+| SYS.1.1.A11 | Definition of a security policy for servers | G 0.19, G 0.31 | Yes | [ ] |
+| SYS.1.1.A12 | Planning the use of servers | G 0.19 | Yes | [ ] |
+| SYS.1.1.A13 | Procurement of servers | G 0.19 | No / Not applicable | N/A |
+| SYS.1.1.A16 | Secure installation and basic configuration of servers | G 0.19, G 0.30 | Yes | [ ] |
+| SYS.1.1.A19 | Local packet filtering | G 0.14, G 0.19, G 0.23 | Yes | [ ] |
+| SYS.1.1.A21 | Server operation documentation | G 0.19, G 0.23, G 0.39, G 0.46 | Yes | [ ] |
+| SYS.1.1.A22 | Integration into contingency planning | G 0.19, G 0.28 | Yes | [ ] |
+| SYS.1.1.A23 | System and server monitoring | G 0.19, G 0.28, G 0.30, G 0.31 | Yes | [ ] |
+| SYS.1.1.A24 | Security checks for servers | G 0.19 | Yes | [ ] |
+| SYS.1.1.A25 | Controlled decommissioning of a server | G 0.28, G 0.31 | Yes | [ ] |
+| SYS.1.1.A27 | Host-based intrusion detection | G 0.21, G 0.22, G 0.23, G 0.31, G 0.39 | To be evaluated | [ ] |
+| SYS.1.1.A30 | One service per server | G 0.28 | Yes | [ ] |
+| SYS.1.1.A31 | Use of execution control | G 0.23, G 0.39 | To be evaluated | [ ] |
+| SYS.1.1.A33 | Active management of root certificates | G 0.14, G 0.19, G 0.23 | Yes | [ ] |
+| SYS.1.1.A34 | Disk encryption | G 0.14, G 0.19, G 0.21, G 0.46 | Yes | [ ] |
+| SYS.1.1.A35 | Creation and maintenance of an operations manual | G 0.14, G 0.19, G 0.21, G 0.22, G 0.28 | Yes | [ ] |
+| SYS.1.1.A36 | Securing the boot process | G 0.21 | To be evaluated | [ ] |
+| SYS.1.1.A37 | Isolation of security-critical applications and OS components | G 0.22, G 0.31, G 0.39, G 0.46 | Yes | [ ] |
+| SYS.1.1.A38 | Host hardening using a read-only file system | G 0.21, G 0.28, G 0.39, G 0.46 | To be evaluated | [ ] |
+| SYS.1.1.A39 | Central management of server security policies | G 0.14, G 0.19, G 0.23, G 0.30, G 0.31 | No / Not applicable | N/A |
 
 
 ## ToDos/Ideas:
 - implement DNS-01-challenge (I have no DNS which I can use)
 - adjust certbot config further to enable usage of other/ public CAs (e.g. Lets Encrypt)
 - also determinate the risks for the host system 1 (webserver)
+- evaluted counter measures as well for the risks G 0.15, G 0.36 G 0.38 and other components (application, ....) 
