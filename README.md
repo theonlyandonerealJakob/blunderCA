@@ -83,8 +83,25 @@ host system 1 (Webserver)
 
 ### Determination per Asset (only rooCA)
 
+| asset | confidentiality | integrity | availability | reasoning |
+| -------- | -------- | -------- | -------- | -------- |
+| ansible deployCA.yml deployment playbook     | normal     | very high     | normal     | Defines the complete environment; manipulation can compromise the deployment, but it contains no sensitive data itself.     |
+| ansible deployACME.yml deployment playbook | normal     | very high     | normal     | Defines the complete environment; manipulation can compromise the deployment, but it contains no sensitive data itself.     |
+| config.yml | normal     | very high     | normal     | includes relevant information, but secrets are mentioned in the secrets.yml     |
+| secrets.yml | very high     | very high     | normal     | Contains sensitive credentials and configuration; disclosure or manipulation can compromise the environment, but continuous availability is unnecessary.     |
+| inventory.ini | normal     | normal     | normal     | just localhost, so maybe obsolete     |
+| user | very high     | very high     | high     | is part of the sudo group and can therefore alter the whole system, must not act regularly     |
+| root user | very high     | very high     | normal     | only needed for convenience as user is part of sudo already     |
+| docker deamon | high     | very high     | very high     | Controls containers, networks and mounted data; compromise or failure affects the entire environment.     |
+| root CA user | very high     | very high     | normal     | Controls the CA and sensitive key material; not regularly required after setup.     |
+| private key (rootCA.crt) | very high     | very high     | normal     | Must remain strictly secret and unchanged; not regularly required for operation.     |
+| rootCA.crt | normal     | very high     | normal     | Public trust anchor; manipulation breaks established trust, while constant availability is unnecessary.     |
+| CA credentials | very high     | very high     | normal     | Enable privileged CA access and configuration; not regularly required during operation.     |
+| TOTAL | very high | very high | very high | maximum principle |
+
 
 ## Risk Analysis
+
 
 
 ## Protective measures
@@ -93,3 +110,4 @@ host system 1 (Webserver)
 ## ToDos/Ideas:
 - implement DNS-01-challenge (I have no DNS which I can use)
 - adjust certbot config further to enable usage of other/ public CAs (e.g. Lets Encrypt)
+- also determinate the risks for the host system 1 (webserver)
