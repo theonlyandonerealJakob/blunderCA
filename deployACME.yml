@@ -1,0 +1,229 @@
+# this has to be adjusted regarding the conection to the separate system (CA) and something other
+
+---
+- name: Deploy local ACME test environment
+  hosts: local
+
+  vars_files:
+    - config.yml
+    - secrets.yml
+
+  tasks:
+    - name: Install Docker
+      become: true
+      ansible.builtin.apt:
+        name:
+          - docker.io
+          - python3-docker
+        state: present
+        update_cache: true
+
+    - name: Start Docker
+      become: true
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Create Docker network
+      become: true
+      community.docker.docker_network:
+        name: "{{ docker.network }}"
+
+    - name: Create Certbot directories
+      become: true
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        owner: "{{ certbot.uid }}"
+        group: "{{ certbot.gid }}"
+        mode: "0755"
+      loop:
+        - "{{ certbot.directories.letsencrypt }}"
+        - "{{ certbot.directories.hooks }}"
+
+    - name: Create webserver directory
+      ansible.builtin.file:
+        path: "{{ webserver.directory }}"
+        state: directory
+        mode: "0755"
+
+    - name: Deploy Python HTTPS server script
+      ansible.builtin.copy:
+        dest: "{{ webserver.directory }}/pythonServer.py"
+        mode: "0644"
+        content: |
+          from http.server import HTTPServer, SimpleHTTPRequestHandler
+          import ssl
+          import os
+          import time
+          import threading
+
+          CERTFILE = "/etc/letsencrypt/live/{{ certbot.domains[0] }}/fullchain.pem"
+          KEYFILE = "/etc/letsencrypt/live/{{ certbot.domains[0] }}/privkey.pem"
+          TRIGGER = "/etc/letsencrypt/reload-webserver"
+
+          server = HTTPServer(
+              ("{{ webserver.listen_address }}", {{ webserver.container_port }}),
+              SimpleHTTPRequestHandler
+          )
+
+          context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+
+          context.load_cert_chain(
+              certfile=CERTFILE,
+              keyfile=KEYFILE
+          )
+
+          server.socket = context.wrap_socket(
+              server.socket,
+              server_side=True
+          )
+
+          def watch_certificate():
+              last_mtime = (
+                  os.path.getmtime(TRIGGER)
+                  if os.path.exists(TRIGGER)
+                  else 0
+              )
+
+              while True:
+                  try:
+                      mtime = os.path.getmtime(TRIGGER)
+
+                      if mtime > last_mtime:
+                          print(
+                              "Certificate renewal detected, reloading TLS certificate",
+                              flush=True
+                          )
+
+                          context.load_cert_chain(
+                              certfile=CERTFILE,
+                              keyfile=KEYFILE
+                          )
+
+                          last_mtime = mtime
+
+                  except FileNotFoundError:
+                      pass
+
+                  time.sleep(5)
+
+          threading.Thread(
+              target=watch_certificate,
+              daemon=True
+          ).start()
+
+          print(
+              "HTTPS server running on port {{ webserver.container_port }}",
+              flush=True
+          )
+
+          server.serve_forever()
+
+    - name: Wait for step-ca root certificate
+      ansible.builtin.wait_for:
+        path: "{{ stepca.certificate.root_ca }}"
+        state: present
+        timeout: 30
+
+    - name: Deploy Certbot container
+      become: true
+      community.docker.docker_container:
+        name: "{{ certbot.container_name }}"
+        image: "{{ certbot.image }}"
+        state: started
+        restart_policy: unless-stopped
+
+        entrypoint:
+          - /bin/sh
+          - -c
+          - >-
+            while true; do
+              certbot renew;
+              sleep {{ certbot.renewal.interval_seconds }};
+            done
+
+        networks:
+          - name: "{{ docker.network }}"
+
+        published_ports:
+          - "80:80"
+
+        env:
+          REQUESTS_CA_BUNDLE: >-
+            /usr/local/share/ca-certificates/step-ca.crt
+
+        volumes:
+          - >-
+            {{ certbot.directories.letsencrypt }}:/etc/letsencrypt
+          - >-
+            {{ stepca.certificate.root_ca }}:/usr/local/share/ca-certificates/step-ca.crt:ro
+          - >-
+            {{ certbot.directories.hooks }}:/etc/letsencrypt/renewal-hooks/deploy:ro
+
+    - name: Create Certbot deploy hook
+      become: true
+      ansible.builtin.copy:
+        dest: >-
+          {{ certbot.directories.hooks }}/10-reload-webserver.sh
+        mode: "0755"
+        content: |
+          #!/bin/sh
+
+          set -eu
+
+          echo "Certificate renewed for ${RENEWED_DOMAINS:-unknown}"
+          touch /etc/letsencrypt/reload-webserver
+
+    - name: Check whether certificate already exists
+      become: true
+      ansible.builtin.stat:
+        path: >-
+          {{ certbot.directories.letsencrypt }}/live/{{ certbot.domains[0] }}/fullchain.pem
+      register: certbot_certificate
+
+    - name: Request certificate from step-ca
+      become: true
+      community.docker.docker_container_exec:
+        container: "{{ certbot.container_name }}"
+        command: >-
+          certbot certonly
+          --{{ certbot.authenticator }}
+          --server {{ certbot.server }}
+          {% for domain in certbot.domains %}
+          --domain {{ domain }}
+          {% endfor %}
+          {% for ip in certbot.ip_addresses %}
+          --ip-address {{ ip }}
+          {% endfor %}
+          --email {{ certbot.email }}
+          --agree-tos
+          --non-interactive
+      when: not certbot_certificate.stat.exists
+
+    - name: Deploy Python webserver
+      become: true
+      community.docker.docker_container:
+        name: "{{ webserver.container_name }}"
+        image: "{{ webserver.image }}"
+        state: started
+        restart_policy: unless-stopped
+
+        networks:
+          - name: "{{ docker.network }}"
+
+        published_ports:
+          - >-
+            {{ webserver.host_port }}:{{ webserver.container_port }}
+
+        volumes:
+          - "{{ webserver.directory }}:/app:ro"
+          - >-
+            {{ certbot.directories.letsencrypt }}:/etc/letsencrypt:ro
+
+        working_dir: /app
+
+        command:
+          - python3
+          - pythonServer.py

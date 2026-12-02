@@ -1,0 +1,58 @@
+---
+project_dir: "{{ playbook_dir }}"
+
+docker:
+  network: "acme-test"
+
+stepca:
+  container_name: "step-ca"
+  image: "smallstep/step-ca:0.30.2"
+
+  directories:
+    CA: "{{ project_dir }}/step-ca"
+
+  uid: "1000"
+  gid: "1000"
+
+  init:
+    name: "ACME Test CA"
+    dns_names: "step-ca,localhost"
+    enable_acme: "true"
+    password: "testpassword" #"{{ stepca_password }}"
+
+  certificate:
+    root_ca: "{{ project_dir }}/step-ca/certs/root_ca.crt" # "{{ stepca.directory }}/certs/root_ca.crt" results in recursive function call / infinite loop
+
+certbot:
+  container_name: "certbot"
+  image: "certbot/certbot:v5.9.0"
+
+  directories:
+    letsencrypt: "{{ project_dir }}/letsencrypt"
+    hooks: "{{ project_dir }}/certbot-hooks"
+
+  uid: "0"
+  gid: "0"
+
+  server: "https://step-ca:9000/acme/acme/directory"
+  email: "{{ certbot_email }}"
+  authenticator: "standalone"
+
+  domains:
+    - "certbot"
+
+  ip_addresses:
+    - "172.30.202.135"
+
+  renewal:
+    enabled: true
+    interval_seconds: 43200
+
+webserver:
+  container_name: "webserver"
+  image: "python:3.12.3-slim"
+  directory: "{{ project_dir }}/webserver"
+
+  listen_address: "0.0.0.0"
+  container_port: 10000
+  host_port: 10000

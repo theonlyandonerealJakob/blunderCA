@@ -1,0 +1,57 @@
+---
+- name: Deploy local ACME test environment
+  hosts: local
+
+  vars_files:
+    - config.yml
+    - secrets.yml
+
+  tasks:
+    - name: Install Docker
+      become: true
+      ansible.builtin.apt:
+        name:
+          - docker.io
+          - python3-docker
+        state: present
+        update_cache: true
+
+    - name: Start Docker
+      become: true
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Create Docker network
+      become: true
+      community.docker.docker_network:
+        name: "{{ docker.network }}"
+
+    - name: Create step-ca directory
+      ansible.builtin.file:
+        path: "{{ stepca.directories.CA }}"
+        state: directory
+        owner: "{{ stepca.uid }}"
+        group: "{{ stepca.gid }}"
+        mode: "0755"
+
+    - name: Deploy step-ca
+      become: true
+      community.docker.docker_container:
+        name: "{{ stepca.container_name }}"
+        image: "{{ stepca.image }}"
+        state: started
+        restart_policy: unless-stopped
+
+        networks:
+          - name: "{{ docker.network }}"
+
+        volumes:
+          - "{{ stepca.directories.CA }}:/home/step"
+
+        env:
+          DOCKER_STEPCA_INIT_NAME: "{{ stepca.init.name }}"
+          DOCKER_STEPCA_INIT_DNS_NAMES: "{{ stepca.init.dns_names }}"
+          DOCKER_STEPCA_INIT_ACME: "{{ stepca.init.enable_acme }}"
+          DOCKER_STEPCA_INIT_PASSWORD: "{{ stepca.init.password }}"
