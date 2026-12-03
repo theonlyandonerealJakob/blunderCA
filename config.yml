@@ -18,10 +18,14 @@ stepca:
     name: "ACME Test CA"
     dns_names: "step-ca,localhost"
     enable_acme: "true"
-    password: "testpassword" #"{{ stepca_password }}"
 
   certificate:
     root_ca: "{{ project_dir }}/step-ca/certs/root_ca.crt" # "{{ stepca.directory }}/certs/root_ca.crt" results in recursive function call / infinite loop
+
+  hosthttps: 443
+  containerhttps: 443
+  hosthttp: 80
+  containerhttp: 80
 
 certbot:
   container_name: "certbot"

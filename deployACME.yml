@@ -147,9 +147,6 @@
         networks:
           - name: "{{ docker.network }}"
 
-        published_ports:
-          - "80:80"
-
         env:
           REQUESTS_CA_BUNDLE: >-
             /usr/local/share/ca-certificates/step-ca.crt

@@ -47,6 +47,10 @@
         networks:
           - name: "{{ docker.network }}"
 
+        published_ports:
+          - "{{ stepca.hosthttp }}:{{ stepca.containerhttp }}"
+          - "{{ stepca.hosthttps }}:{{ stepca.containerhttps }}"
+
         volumes:
           - "{{ stepca.directories.CA }}:/home/step"
 
@@ -54,4 +58,4 @@
           DOCKER_STEPCA_INIT_NAME: "{{ stepca.init.name }}"
           DOCKER_STEPCA_INIT_DNS_NAMES: "{{ stepca.init.dns_names }}"
           DOCKER_STEPCA_INIT_ACME: "{{ stepca.init.enable_acme }}"
-          DOCKER_STEPCA_INIT_PASSWORD: "{{ stepca.init.password }}"
+          DOCKER_STEPCA_INIT_PASSWORD: "{{ stepca_password }}"
