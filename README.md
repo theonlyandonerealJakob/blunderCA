@@ -94,12 +94,12 @@ Host-System 1 (Webserver)
 | inventory.ini | normal | normal | normal | Nur localhost, daher möglicherweise überflüssig. |
 | User | sehr hoch | sehr hoch | hoch | Ist Teil der sudo-Gruppe und kann daher das gesamte System verändern, darf nicht regelmäßig verwendet werden. |
 | Root-User | sehr hoch | sehr hoch | normal | Wird nur aus Komfortgründen benötigt, da der User bereits Teil von sudo ist. |
-| Docker-Daemon | hoch | sehr hoch | hoch | Kontrolliert Container, Netzwerke und eingebundene Daten; eine Kompromittierung oder ein Ausfall betrifft die gesamte Umgebung. |
+| Docker-Daemon | hoch | sehr hoch | normal | Kontrolliert Container, Netzwerke und eingebundene Daten; eine Kompromittierung oder ein Ausfall betrifft die gesamte Umgebung. |
 | Root-CA-User | sehr hoch | sehr hoch | normal | Kontrolliert die CA und sensibles Schlüsselmaterial; wird nach der Einrichtung nicht regelmäßig benötigt. |
 | privater Schlüssel (rootCA.crt) | sehr hoch | sehr hoch | normal | Muss streng geheim und unverändert bleiben; wird für den Betrieb nicht regelmäßig benötigt. |
 | rootCA.crt | normal | sehr hoch | normal | Öffentlicher Vertrauensanker; Manipulation zerstört das etablierte Vertrauen, während eine ständige Verfügbarkeit nicht erforderlich ist. |
 | CA-Zugangsdaten | sehr hoch | sehr hoch | normal | Ermöglichen privilegierten CA-Zugriff und Konfiguration; werden während des Betriebs nicht regelmäßig benötigt. |
-| GESAMT | sehr hoch | sehr hoch | hoch | Maximumprinzip |
+| GESAMT | sehr hoch | sehr hoch | normal | Maximumprinzip |
 
 
 ## Risikoanalyse
