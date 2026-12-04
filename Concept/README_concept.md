@@ -21,7 +21,7 @@ Die folgenden Tools werden verwendet:
   - Python (Webserver-Beispiel → :10000)
   - Docker (optional Podman)
   - Certbot (CSR, Renewal mit Hook)
-  - step-CA (als Root-CA → :9000)
+  - step-CA (als Root-CA → :443)
 
 Als Challenge-Typ wird HTTP-01 verwendet, CSR und Response über ACME.  
 Das `.crt` der Root-CA (step-CA) wird manuell verteilt.  
